@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reakcija na tipkovnicu</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 100px;
+      }
+
+      input {
+        padding: 10px;
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Reakcija na tipkovnicu</h1>
+
+    <input type="text" id="unos" placeholder="Upiši nešto..." />
+
+    <p id="poruka"></p>
+    <p>Pritisnuta tipka: <span id="tipka">-</span></p>
+
+    <script>
+      // Dohvaćanje HTML elemenata
+      const unos = document.getElementById("unos");
+      const poruka = document.getElementById("poruka");
+      const prikazTipke = document.getElementById("tipka");
+
+      // Slušanje događaja na dokumentu
+      document.addEventListener("keydown", function (event) {
+        // Provjera je li fokus u polju za unos
+        if (document.activeElement !== unos) {
+          return;
+        }
+
+        // Ispis naziva pritisnute tipke
+        prikazTipke.textContent = event.key;
+
+        // Ako je pritisnut Enter
+        if (event.key === "Enter") {
+          poruka.textContent = "Potvrđeno";
+        }
+
+        // Ako je pritisnut Escape
+        if (event.key === "Escape") {
+          unos.value = "";
+          poruka.textContent = "";
+        }
+      });
+    </script>
+  </body>
+</html>
