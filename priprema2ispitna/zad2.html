@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Reakcija na boju</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #222;
+            color: white;
+            padding: 40px;
+        }
+
+        h1 {
+            color: orange;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background: orange;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 20px;
+        }
+
+        #pravokutnik {
+            width: 350px;
+            height: 200px;
+            background: red;
+            margin: 30px auto;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        #poruka {
+            font-size: 24px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>⚡ TEST BRZINE REAKCIJE ⚡</h1>
+
+    <p>Klikni na Pokreni i pričekaj da pravokutnik postane zelen!</p>
+
+    <button onclick="pokreniIgru()">Pokreni igru</button>
+
+    <div id="pravokutnik" onclick="klikNaPravokutnik()"></div>
+
+    <h2 id="poruka">Klikni na Pokreni igru!</h2>
+
+    <script>
+        let aktivnaIgra = false;
+        let zeleno = false;
+        let vrijemePocetka;
+        let timer;
+
+        function pokreniIgru() {
+
+            // Sprječavanje istodobnog pokretanja
+            if (aktivnaIgra) {
+                return;
+            }
+
+            aktivnaIgra = true;
+            zeleno = false;
+
+            const pravokutnik =
+                document.getElementById("pravokutnik");
+
+            document.getElementById("poruka").innerText =
+                "Čekaj da se boja promijeni...";
+
+            pravokutnik.style.backgroundColor = "red";
+
+            // Nasumično čekanje od 2 do 5 sekundi
+            const cekanje = Math.floor(Math.random() * 3000) + 2000;
+
+            timer = setTimeout(function() {
+
+                pravokutnik.style.backgroundColor = "green";
+
+                zeleno = true;
+
+                // Početak mjerenja vremena
+                vrijemePocetka = Date.now();
+
+                document.getElementById("poruka").innerText =
+                    "SADA! Klikni što brže!";
+
+            }, cekanje);
+        }
+
+        function klikNaPravokutnik() {
+
+            if (!aktivnaIgra) {
+                return;
+            }
+
+            if (!zeleno) {
+
+                // Klik prije promjene boje
+                clearTimeout(timer);
+
+                document.getElementById("poruka").innerText =
+                    "Prerano! Pokušaj ponovno.";
+
+                aktivnaIgra = false;
+
+            } else {
+
+                // Izračun vremena reakcije
+                const vrijemeReakcije =
+                    Date.now() - vrijemePocetka;
+
+                document.getElementById("poruka").innerText =
+                    "Tvoje vrijeme reakcije: " +
+                    vrijemeReakcije + " ms";
+
+                aktivnaIgra = false;
+                zeleno = false;
+            }
+        }
+    </script>
+
+</body>
+</html>

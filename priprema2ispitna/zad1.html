@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Zvučna ploča</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #222;
+            color: white;
+            padding: 40px;
+        }
+
+        h1 {
+            color: orange;
+        }
+
+        .soundboard {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px;
+        }
+
+        button {
+            width: 130px;
+            height: 110px;
+            font-size: 20px;
+            border: none;
+            border-radius: 15px;
+            background: orange;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: gold;
+            transform: scale(1.05);
+        }
+
+        #poruka {
+            font-size: 22px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎵 MOJA ZVUČNA PLOČA 🎵</h1>
+    <p>Pritisni gumb ili odgovarajuću tipku na tipkovnici!</p>
+
+    <div class="soundboard">
+        <button onclick="pustiZvuk('a')">
+            🥁 Bubanj<br>A
+        </button>
+
+        <button onclick="pustiZvuk('s')">
+            🔔 Zvono<br>S
+        </button>
+
+        <button onclick="pustiZvuk('d')">
+            👏 Pljesak<br>D
+        </button>
+
+        <button onclick="pustiZvuk('f')">
+            🎵 Efekt<br>F
+        </button>
+    </div>
+
+    <h2 id="poruka">Pritisnuta tipka: -</h2>
+
+    <script>
+        const audio = new AudioContext();
+
+        function pustiZvuk(tipka) {
+            document.getElementById("poruka").innerText =
+                "Pritisnuta tipka: " + tipka.toUpperCase();
+
+            if (audio.state === "suspended") {
+                audio.resume();
+            }
+
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
+
+            oscillator.connect(gain);
+            gain.connect(audio.destination);
+
+            if (tipka === "a") {
+                // Bubanj
+                oscillator.type = "sine";
+                oscillator.frequency.setValueAtTime(150, audio.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(
+                    40, audio.currentTime + 0.3
+                );
+            }
+            else if (tipka === "s") {
+                // Zvono
+                oscillator.type = "sine";
+                oscillator.frequency.value = 880;
+            }
+            else if (tipka === "d") {
+                // Pljesak - kratki zvuk
+                oscillator.type = "square";
+                oscillator.frequency.value = 180;
+            }
+            else if (tipka === "f") {
+                // Zvučni efekt
+                oscillator.type = "sawtooth";
+                oscillator.frequency.value = 440;
+            }
+
+            gain.gain.setValueAtTime(0.5, audio.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+                0.001, audio.currentTime + 0.3
+            );
+
+            oscillator.start();
+            oscillator.stop(audio.currentTime + 0.3);
+        }
+
+        // Pritiskanje tipki na tipkovnici
+        document.addEventListener("keydown", function(event) {
+            const tipka = event.key.toLowerCase();
+
+            if (["a", "s", "d", "f"].includes(tipka)) {
+                pustiZvuk(tipka);
+            } else {
+                document.getElementById("poruka").innerText =
+                    "Nema zvuka za tu tipku: " + tipka;
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kviz znanja</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #222;
+            color: white;
+            padding: 40px;
+        }
+
+        h1 {
+            color: orange;
+        }
+
+        #kviz {
+            background: #333;
+            max-width: 550px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            font-size: 17px;
+            border: none;
+            border-radius: 8px;
+            background: orange;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: gold;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        #poruka {
+            font-size: 22px;
+            margin: 20px;
+        }
+
+        #rezultat {
+            font-size: 25px;
+            color: lightgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🧠 KVIZ ZNANJA 🧠</h1>
+
+    <div id="kviz">
+
+        <h2 id="brojPitanja">Pitanje 1 / 5</h2>
+
+        <h2 id="pitanje"></h2>
+
+        <div id="odgovori"></div>
+
+        <h2 id="poruka"></h2>
+
+        <h2 id="rezultat"></h2>
+
+        <button id="novaIgra" onclick="pokreniKviz()"
+            style="display:none;">
+            Nova igra
+        </button>
+
+    </div>
+
+    <script>
+
+        // Polje objekata s pitanjima i odgovorima
+        const pitanja = [
+
+            {
+                pitanje: "Koji je glavni grad Hrvatske?",
+                odgovori: ["Split", "Zagreb", "Rijeka"],
+                tocno: 1
+            },
+
+            {
+                pitanje: "Koliko je 5 + 5?",
+                odgovori: ["10", "15", "20"],
+                tocno: 0
+            },
+
+            {
+                pitanje: "Koji planet je najbliži Suncu?",
+                odgovori: ["Zemlja", "Mars", "Merkur"],
+                tocno: 2
+            },
+
+            {
+                pitanje: "Koja životinja je poznata kao kralj životinja?",
+                odgovori: ["Lav", "Tigar", "Slon"],
+                tocno: 0
+            },
+
+            {
+                pitanje: "Koliko dana ima tjedan?",
+                odgovori: ["5", "7", "10"],
+                tocno: 1
+            }
+
+        ];
+
+        let trenutnoPitanje = 0;
+        let bodovi = 0;
+        let odgovoreno = false;
+
+        // Pokretanje kviza
+        function pokreniKviz() {
+
+            trenutnoPitanje = 0;
+            bodovi = 0;
+            odgovoreno = false;
+
+            document.getElementById("rezultat").innerText = "";
+            document.getElementById("novaIgra").style.display = "none";
+
+            prikaziPitanje();
+        }
+
+        // Prikaz pitanja i odgovora
+        function prikaziPitanje() {
+
+            odgovoreno = false;
+
+            const trenutno = pitanja[trenutnoPitanje];
+
+            document.getElementById("brojPitanja").innerText =
+                "Pitanje " + (trenutnoPitanje + 1) + " / 5";
+
+            document.getElementById("pitanje").innerText =
+                trenutno.pitanje;
+
+            document.getElementById("poruka").innerText = "";
+
+            const odgovoriDiv =
+                document.getElementById("odgovori");
+
+            odgovoriDiv.innerHTML = "";
+
+            // Izrada gumba za odgovore
+            trenutno.odgovori.forEach(function(odgovor, index) {
+
+                const gumb = document.createElement("button");
+
+                gumb.innerText = odgovor;
+
+                gumb.onclick = function() {
+                    provjeriOdgovor(index);
+                };
+
+                odgovoriDiv.appendChild(gumb);
+
+            });
+        }
+
+        // Provjera odgovora
+        function provjeriOdgovor(odabir) {
+
+            if (odgovoreno) {
+                return;
+            }
+
+            odgovoreno = true;
+
+            const tocniOdgovor =
+                pitanja[trenutnoPitanje].tocno;
+
+            const gumbi =
+                document.querySelectorAll("#odgovori button");
+
+            // Onemogućavanje ostalih odgovora
+            gumbi.forEach(function(gumb) {
+                gumb.disabled = true;
+            });
+
+            if (odabir === tocniOdgovor) {
+
+                bodovi++;
+
+                document.getElementById("poruka").innerText =
+                    "Točno! Bravo! 🎉";
+
+                document.getElementById("poruka").style.color =
+                    "lightgreen";
+
+            } else {
+
+                document.getElementById("poruka").innerText =
+                    "Netočno! Pokušaj sljedeće pitanje.";
+
+                document.getElementById("poruka").style.color =
+                    "red";
+            }
+
+            // Sljedeće pitanje nakon 2 sekunde
+            setTimeout(function() {
+
+                trenutnoPitanje++;
+
+                if (trenutnoPitanje < pitanja.length) {
+
+                    prikaziPitanje();
+
+                } else {
+
+                    zavrsiKviz();
+
+                }
+
+            }, 2000);
+        }
+
+        // Završetak kviza
+        function zavrsiKviz() {
+
+            document.getElementById("brojPitanja").innerText =
+                "Kviz je završen!";
+
+            document.getElementById("pitanje").innerText = "";
+
+            document.getElementById("odgovori").innerHTML = "";
+
+            document.getElementById("poruka").innerText = "";
+
+            document.getElementById("rezultat").innerText =
+                "Točni odgovori: " + bodovi + " / 5";
+
+            document.getElementById("novaIgra").style.display =
+                "block";
+        }
+
+        // Automatsko pokretanje kviza
+        pokreniKviz();
+
+    </script>
+
+</body>
+</html>
