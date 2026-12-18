@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadatak 1</title>
+</head>
+<body>
+    <h1>Kalkulator popusta</h1>
+    <p>Unesite cijenu bez valute:</p>
+    <input id="i1" type="number"><br><br>
+    <p>Unesite popust u postotcima:</p>
+    <input id="i2" type="number"><br><br>
+    <button id="b1">Izracunaj</button>
+    <p id="p2"></p>
+
+
+
+
+<script>
+const input1=document.getElementById("i1");
+const input2=document.getElementById("i2");
+const b1=document.getElementById("b1");
+const prez=document.getElementById("p2");
+
+b1.addEventListener("click", function(){
+
+    const input11=parseFloat(input1.value);
+    const input22=parseFloat(input2.value);
+
+    if(isNaN(input11) || isNaN(input22) || input11<0 || input22<0 || input22>100){
+        prez.textContent="Podaci nisu ispravno uneseni!";
+
+    }
+    else{
+        let ni=input11*(1-input22/100);
+        prez.textContent=`Cijena nakon popusta iznosi: ${ni.toFixed(2)} €.`;
+        
+    }
+});
+
+
+
+</script>
+</body>
+</html>
